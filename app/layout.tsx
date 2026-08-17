@@ -1,27 +1,44 @@
 import type { Metadata } from "next";
+import { Public_Sans, Fraunces, IBM_Plex_Mono } from "next/font/google";
+import Footer from "../components/footer";
+import Navbar from "../components/navbar";
 import "./globals.css";
-import ClientInit from "@/components/ClientInit";
+
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
 
 export const metadata: Metadata = {
-  title: "Meetse Co. — The Purest Pour in Soweto",
+  title: "Naturesip — The Purest Pour in Soweto",
+  description: "Premium purified water delivered across Soweto.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en">
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Public+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${publicSans.variable} ${fraunces.variable} ${ibmPlexMono.variable}`}>
       <body className="overflow-x-hidden">
+        <Navbar />
         {children}
-        {/* Global observers: reveal animations, count-up, button ripple */}
-        <ClientInit />
+        <Footer />
       </body>
     </html>
   );
